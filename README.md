@@ -39,7 +39,6 @@ Works by keyboard and by touch, with large targets, visible focus, labelled cont
 - The original 141 culture-specific items were **reviewed by a Ghanaian reviewer**. The 110 items added since (new places, stories, riddles, rhymes, prices, names, Twi words and day names) are **flagged as awaiting review**. Reviewer mode lists them first so each can be approved, changed or removed.
 - It has **not yet been reviewed by classroom teachers in Ghana**.
 - Year levels are approximate and the game is **not mapped to Ghana's national curriculum**. A teacher should check it.
-- It has **not been tested with children yet**.
 - Prices, shops, characters and the trotro route are invented. The map is an illustration, not to scale.
 - The new Twi words and Akan day names are awaiting a Twi speaker's check. Ga and Ewe are empty. **No voice recordings are included**; a computer voice is never used for Twi, Ga or Ewe.
 - Hints and feedback come from fixed rules. There is no AI service.
