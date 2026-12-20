@@ -1,0 +1,60 @@
+/* Accra Streets, round three: the "golden hour" theme, richer depth, place vignettes, the character editor, reward moments and page transitions.
+   Transform and opacity only for movement; every animation is switched off by reduced motion and Light mode (see style.css). */
+:root { --lift: 0 14px 28px -16px rgba(27, 23, 64, .45); --gloss: linear-gradient(180deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, 0) 55%); --fs-lede: clamp(1.1rem, 2.6vw, 1.3rem); }
+:root[data-theme="golden"] { --bg: #ffe8bd; --surface: #fff7e6; --surface2: #ffd79a; --ink: #2a1233; --muted: #4d3356; --line: #2a1233; --shadow: #7a3a22; --btn: #f2a93b; --btn-ink: #2a1233; --focus: #2a1233; --focus2: #ffffff; --good-bg: #d3efc8; --bad-bg: #ffd5c7; --soft-bg: #f0e1ff; --green: #176b3a; --indigo: #3a1b4a; --lift: 0 14px 28px -16px rgba(122, 58, 34, .55); }
+:root[data-theme="golden"] .err { color: #9c2a12; }
+:root[data-theme="night"] { --lift: 0 14px 28px -16px rgba(0, 0, 0, .7); } :root[data-theme="contrast"] { --lift: none; --gloss: none; }
+/* depth and polish */
+.top { box-shadow: 0 8px 20px -10px rgba(0, 0, 0, .6); view-transition-name: topbar; } #dockwrap { box-shadow: 0 -8px 20px -10px rgba(0, 0, 0, .5); view-transition-name: dock; }
+.card, .qcard { box-shadow: 0 5px 0 var(--shadow), var(--lift); } .card, .btn, .toolbtn, .dockitem { transition: transform .15s ease, box-shadow .15s ease, filter .15s ease, background-color .15s ease; }
+.btn { background-image: var(--gloss); } .btn.ghost { background-image: none; } .btn:hover { filter: brightness(1.06); transform: translateY(-1px); } .btn:active { transform: translateY(3px); filter: none; }
+a.card:hover, .placecard:hover, .boardcard:hover, .friend:hover { transform: translateY(-2px); }
+.lede { font-size: var(--fs-lede); line-height: 1.5; } h1 { letter-spacing: -.025em; } h2 { letter-spacing: -.015em; }
+.hero.compact h1 { background: linear-gradient(90deg, var(--ink), var(--ink)); -webkit-background-clip: text; background-clip: text; }
+.stats li { box-shadow: 0 3px 0 var(--shadow); } .tag { box-shadow: 0 2px 0 var(--shadow); }
+.mapwrap { box-shadow: 0 6px 0 var(--shadow), var(--lift); }
+/* the welcome backdrop and place vignettes */
+.welcome-bd { position: relative; height: 12rem; border: 3px solid var(--line); border-radius: var(--r); overflow: hidden; margin-bottom: 1rem; box-shadow: 0 5px 0 var(--shadow), var(--lift); } .welcome-bd .m3d { position: absolute; inset: 0; height: 100%; }
+.vignette-wrap { border: 3px solid var(--line); border-radius: var(--r); overflow: hidden; margin: 0 0 1rem; box-shadow: 0 5px 0 var(--shadow), var(--lift); background: #cfe9ff; } .vignette { display: block; width: 100%; height: 10.5rem; }
+.vg-cloud, .vg-steam, .vg-waves, .vg-sway, .vg-fly, .vg-drive, .vg-tick, .vg-ball, .vg-blink { transform-box: fill-box; transform-origin: center; }
+.vg-cloud.c1 { animation: vgdrift 46s linear infinite; } .vg-cloud.c2 { animation: vgdrift 62s linear infinite -20s; }
+.vg-steam path { animation: vgrise 3.2s ease-out infinite; } .vg-waves { animation: vgwave 4s ease-in-out infinite alternate; } .vg-sway { transform-origin: 50% 0; animation: vgsway 3.4s ease-in-out infinite alternate; }
+.vg-fly { animation: vgfloat 5s ease-in-out infinite alternate; } .vg-drive { animation: vgdriveby 14s linear infinite; } .vg-tick { transform-box: view-box; transform-origin: 70px 70px; animation: vgtick 12s steps(12) infinite; transform-origin: 0 0; }
+.vg-ball { animation: vgbounce .9s cubic-bezier(.3, 0, .7, 1) infinite alternate; } .vg-blink { animation: vgblink 2s ease-in-out infinite; }
+@keyframes vgdrift { from { transform: translateX(-120px); } to { transform: translateX(520px); } } @keyframes vgrise { 0% { opacity: 0; transform: translateY(8px); } 30% { opacity: .9; } 100% { opacity: 0; transform: translateY(-14px); } }
+@keyframes vgwave { to { transform: translateX(-40px); } } @keyframes vgsway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } } @keyframes vgfloat { to { transform: translateY(-10px); } }
+@keyframes vgdriveby { from { transform: translateX(-60px); } to { transform: translateX(480px); } } @keyframes vgtick { to { transform: rotate(360deg); } } @keyframes vgbounce { to { transform: translateY(-34px); } } @keyframes vgblink { 50% { opacity: .35; } }
+/* the character editor */
+.dress-layout { display: grid; gap: 1rem; } @media (min-width: 46rem) { .dress-layout { grid-template-columns: 15rem 1fr; align-items: start; } }
+.dress-side { position: sticky; top: 4.5rem; display: grid; gap: .5rem; } .dress-side .dress-preview { position: static; } .dress-info { text-align: center; } .dress-info p { margin: .1rem 0; } .dress-name { font-weight: 800; font-size: 1.25rem; } .dress-title { font-weight: 800; color: var(--ink); }
+.presets { list-style: none; padding: 0; margin: .5rem 0 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.2rem, 1fr)); gap: .6rem; }
+.preset { width: 100%; min-height: var(--tap, 3.5rem); display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: .5rem .3rem; border: 3px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); font: 700 .95rem var(--font); cursor: pointer; } .preset svg { width: 4rem; height: auto; }
+.preset[aria-pressed="true"] { background: var(--indigo); color: var(--cream); } .preset[aria-pressed="true"] span::before { content: "✓ "; } .preset:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
+:root[data-theme="night"] .preset[aria-pressed="true"] { background: var(--amber); color: #1b1740; } :root[data-theme="contrast"] .preset[aria-pressed="true"] { background: #ffe14d; color: #000; }
+.dopt.locked span { flex-wrap: wrap; border-style: dashed; opacity: .95; } .dopt.locked input { cursor: not-allowed; } .dlock { display: flex; align-items: center; gap: .3rem; flex-basis: 100%; font-size: .8rem; font-weight: 600; } .dlock svg { width: .9rem; height: .9rem; flex: none; }
+.newitems { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1rem; } .newitems li { display: flex; align-items: center; gap: .4rem; } .newitems svg { width: 1.3rem; height: 1.3rem; color: var(--amber); } .reward { position: relative; overflow: hidden; }
+.dress-preview { display: grid; place-items: center; margin: 0; background: radial-gradient(circle at 50% 38%, var(--surface2), var(--surface) 70%); position: sticky; top: 5rem; } .dress-preview .lookfig { filter: drop-shadow(0 8px 6px rgba(0, 0, 0, .25)); animation: dressbob 3.2s ease-in-out infinite alternate; }
+@keyframes dressbob { to { transform: translateY(-5px); } } .dress-group .seg { gap: .4rem; }
+.dchip { display: inline-block; width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 2px solid var(--line); margin-right: .45rem; vertical-align: -.2rem; } .dchip.strips { border-radius: .3rem; width: 1.6rem; }
+.mychar-row { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; } .mychar-row h2 { margin-top: 0; } .progwrap { max-width: 18rem; margin: 0 auto 1rem; } .progmap { width: 100%; height: auto; display: block; border: 3px solid var(--line); border-radius: var(--r); } .pg-glow { transform-box: fill-box; transform-origin: center; animation: pgpulse 2.6s ease-in-out infinite; }
+@keyframes pgpulse { 50% { transform: scale(1.18); opacity: .6; } }
+/* reward moments: glowing coins and fireflies, never confetti */
+.results.rewarded { position: relative; overflow: hidden; } .burst { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.bcoin { position: absolute; left: var(--x); top: -8%; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3b0, #f2b33d 55%, #c88a1f); box-shadow: 0 0 10px 3px rgba(242, 179, 61, .55); opacity: 0; animation: coinfall 2.8s var(--d) cubic-bezier(.4, 0, .8, 1) forwards; }
+.bfly { position: absolute; left: var(--x); top: var(--y); width: .45rem; height: .45rem; border-radius: 50%; background: #fff3b0; box-shadow: 0 0 12px 5px rgba(255, 214, 90, .8); opacity: 0; animation: flyup 3.4s var(--d) ease-out forwards; }
+@keyframes coinfall { 0% { opacity: 0; transform: translateY(0) scale(var(--s)); } 12% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(520%) rotateY(720deg) scale(var(--s)); } } @keyframes flyup { 0% { opacity: 0; transform: translate(0, 0); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(14px, -90px); } }
+.starbig.on svg { animation: starpop .6s cubic-bezier(.2, 1.7, .4, 1) both; filter: drop-shadow(0 0 8px rgba(242, 179, 61, .8)); } .starbig:nth-child(2).on svg { animation-delay: .18s; } .starbig:nth-child(3).on svg { animation-delay: .36s; }
+@keyframes starpop { 0% { transform: scale(.2) rotate(-30deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+.bigtotal .totals b { font-variant-numeric: tabular-nums; }
+/* money and basket micro-interactions */
+.wallet .tok { animation: settle .45s cubic-bezier(.3, 1.6, .5, 1) both; } .tokbtn:active .tok, .tokbtn:active svg { transform: scale(.88) rotate(-4deg); } .tokbtn .tok, .tokbtn svg { transition: transform .12s ease; }
+.shelfrow .btn:not(.ghost):active { transform: translateY(2px) scale(.97); } .shelfrow:has(.btn:active) { animation: wobble .35s ease; } .pic .wt, .tok.wt { animation: wobble 1.1s ease-out 1; transform-origin: 50% 20%; }
+@keyframes settle { from { transform: translateY(-16px) rotate(-8deg); opacity: 0; } to { transform: none; opacity: 1; } } @keyframes wobble { 25% { transform: rotate(-2.5deg); } 55% { transform: rotate(2deg); } 80% { transform: rotate(-.8deg); } }
+/* page transitions */
+@media (prefers-reduced-motion: no-preference) { ::view-transition-old(root) { animation: vtout .16s ease both; } ::view-transition-new(root) { animation: vtin .3s cubic-bezier(.2, .8, .2, 1) both; } }
+@keyframes vtout { to { opacity: 0; transform: translateY(-4px); } } @keyframes vtin { from { opacity: 0; transform: translateY(10px); } }
+::view-transition-group(topbar), ::view-transition-group(dock) { animation-duration: 0s; }
+:root[data-light="on"] .vignette *, :root[data-light="on"] .burst, :root[data-light="on"] .lookfig { animation: none !important; }
+
+/* the page-change animation must never show a sideways scrollbar */
+html { overflow-x: clip; }

@@ -1,0 +1,61 @@
+/* The 3D map: the canvas, the real buttons over each place, the controls and the sky behind. Text sits on solid panels, never straight on the canvas.
+   The frame (.mapwrap3d) is the rounded square that Enlarge makes big. On a phone or tablet the page still scrolls past the map with one finger until
+   the map is enlarged (touch-action pan-y), so a bigger map never traps the page. */
+.mapwrap3d { width: min(96vw, 92rem); margin: .5rem calc(50% - min(48vw, 46rem)) 1rem; border: 4px solid var(--line); border-radius: 1.4rem; overflow: hidden; box-shadow: 0 6px 0 var(--shadow), 0 18px 40px -18px rgba(27, 23, 64, .55); background: #1b1740; }
+.m3d { position: relative; height: clamp(26rem, 78vh, 62rem); overflow: hidden; background: linear-gradient(180deg, var(--sky-top, #4a9be0), var(--sky-hor, #cfeaff) 62%); touch-action: pan-y; -webkit-user-select: none; user-select: none; contain: layout paint; }
+.m3d [hidden] { display: none !important; }
+.m3d.walking { background: linear-gradient(180deg, var(--sky-top, #4a9be0), var(--sky-hor, #cfeaff) 50%, var(--sky-hor, #cfeaff)); touch-action: none; }
+.m3d-canvas, .m3d-sky, .m3d-stars, .m3d-labels { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.m3d-sky, .m3d-stars, .m3d-labels { pointer-events: none; } .m3d-stars { opacity: 0; } .m3d-stars svg { width: 100%; height: 100%; fill: #fff6e3; }
+.m3d-sun { position: absolute; left: 0; top: 0; width: 48px; height: 48px; border-radius: 50%; background: #ffd98a; box-shadow: 0 0 44px 14px rgba(255, 217, 138, .55); opacity: 0; will-change: transform; }
+.m3d-place { position: absolute; left: 0; top: 0; pointer-events: auto; display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; padding: .25rem .9rem; border-radius: 99px; border: 3px solid #1b1740; background: #fff6e3; color: #1b1740; font: 800 .95rem/1.1 var(--font); white-space: nowrap; cursor: pointer; box-shadow: 0 3px 0 #1b1740, 0 8px 16px -6px rgba(0, 0, 0, .5); will-change: transform; }
+.m3d-place svg { width: 1.05rem; height: 1.05rem; flex: none; } .m3d-place.locked { background: #e6dfd0; } .m3d-place.locked .m3d-name { opacity: .9; }
+/* hover only changes colour (never size or position, so a label sliding under a still pointer cannot flicker); keyboard focus may open a dot into its name */
+@media (hover: hover) { .m3d-place:hover { background: #fdebc4; } }
+.m3d-place:focus-visible { z-index: 5500 !important; outline: 4px solid #6b3fa0; outline-offset: 3px; box-shadow: 0 0 0 8px #fff; }
+.m3d-place .m3d-dot { display: none; } .m3d-place.compact { width: 2.75rem; padding: 0; justify-content: center; } .m3d-place.compact .m3d-name { display: none; } .m3d-place.compact .m3d-dot { display: inline; } .m3d-place.compact svg { display: none; }
+.m3d-place.compact:focus-visible { width: auto; padding: .25rem .9rem; } .m3d-place.compact:focus-visible .m3d-name { display: inline; } .m3d-place.compact:focus-visible .m3d-dot { display: none; } .m3d-place.compact:focus-visible svg { display: inline; }
+.m3d-place.under { opacity: 0; pointer-events: none; } .m3d-place.under:focus-visible { opacity: 1; }
+.m3d-place.tour-target { animation: none; outline: 4px solid var(--clay); outline-offset: 3px; } /* the first-mission glow stays steady on the map: nothing on the map pulses */
+/* the controls sit above every label; the strip itself lets clicks through, only the buttons catch them */
+.m3d-tools { position: absolute; left: .6rem; bottom: .6rem; right: .6rem; display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; z-index: 6000; pointer-events: none; }
+.m3d-tools > * { pointer-events: auto; }
+.m3d-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 3.25rem; min-height: 3.25rem; padding: 0 .7rem; border-radius: 99px; border: 3px solid #f2b33d; background: #1b1740; color: #fff6e3; font: 800 .95rem var(--font); cursor: pointer; box-shadow: 0 3px 0 rgba(0, 0, 0, .35); }
+.m3d-btn svg { width: 1.35rem; height: 1.35rem; } .m3d-sym { font-size: 1.4rem; line-height: 1; } .m3d-btn:focus-visible { outline: 4px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 7px #1b1740; }
+.m3d-btn[aria-pressed="true"].m3d-wide { background: #f2b33d; color: #1b1740; border-color: #fff6e3; }
+.m3d-explore[aria-pressed="true"] { background: #f2b33d; color: #1b1740; border-color: #fff6e3; } .m3d-explore[aria-pressed="true"] span::before { content: "✓ "; }
+@media (pointer: fine) { .m3d-explore { display: none; } }
+@media (max-width: 30rem) { .m3d-wide .m3d-btn-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .m3d-wide { padding: 0; } .m3d-btn { min-width: 3.1rem; } }
+.m3d-top { position: absolute; right: .6rem; top: .6rem; z-index: 6600; display: flex; gap: .5rem; flex-wrap: wrap; justify-content: flex-end; pointer-events: none; }
+.m3d-top > * { pointer-events: auto; min-height: 3.25rem; box-shadow: 0 4px 0 #1b1740, 0 0 0 3px #fff6e3; } .m3d-top .btn svg { width: 1.3rem; height: 1.3rem; }
+.m3d-bubble { position: absolute; left: 0; top: 0; z-index: 6500; width: min(18rem, 86%); padding: .8rem 1rem; border-radius: 1.1rem; border: 3px solid #1b1740; background: #fff6e3; color: #1b1740; box-shadow: 0 5px 0 #1b1740; } .m3d-bubble[hidden] { display: none; } .m3d-bubble p { margin: 0 0 .5rem; font-weight: 700; }
+.m3d-bubble .btn { margin-right: .4rem; }
+.m3d-skip { position: absolute; left: .6rem; top: .6rem; z-index: 6000; }
+.m3d-lost { position: absolute; left: .6rem; right: .6rem; top: .6rem; z-index: 7000; color: #1b1740; background: #e9e4fa; }
+/* your character's name tag: a dark pill with a gold edge and a small point up to the feet */
+.m3d-tag { position: absolute; left: 0; top: 0; z-index: 1100; pointer-events: none; display: flex; flex-direction: column; align-items: center; padding: .25rem .8rem .3rem; border-radius: 1rem; background: #1b1740; color: #fff6e3; border: 3px solid #f2b33d; box-shadow: 0 4px 0 rgba(0, 0, 0, .35); font: 800 1rem/1.15 var(--font); white-space: nowrap; will-change: transform; transition: opacity .15s; }
+.m3d-tag::after { content: ""; position: absolute; left: 50%; top: -.62rem; margin-left: -.45rem; border: .45rem solid transparent; border-bottom: .55rem solid #f2b33d; border-top: 0; }
+.m3d-tag-title { font-size: .74rem; font-weight: 700; color: #f2b33d; } .m3d-tag.notitle .m3d-tag-title { display: none; }
+/* walk the town */
+.m3d-walkui { position: absolute; inset: 0; z-index: 5000; pointer-events: none; }
+.m3d-signs, .m3d-walkfocus { position: absolute; inset: 0; pointer-events: none; }
+.m3d-walkfocus:focus-visible { outline: 4px solid #fff; outline-offset: -10px; }
+.m3d-sign { position: absolute; left: 0; top: 0; padding: .2rem .8rem; border-radius: 99px; border: 3px solid #1b1740; background: #fff6e3; color: #1b1740; font: 800 .95rem/1.2 var(--font); white-space: nowrap; box-shadow: 0 3px 0 #1b1740; will-change: transform; }
+.m3d-enter { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); width: min(22rem, 92%); padding: .7rem 1rem; text-align: center; border-radius: 1.1rem; border: 3px solid #1b1740; background: #fff6e3; color: #1b1740; box-shadow: 0 5px 0 #1b1740; pointer-events: auto; } .m3d-enter:empty { display: none; }
+.m3d-enter p { margin: 0 0 .5rem; font-weight: 700; } .m3d-enterbtn { min-height: 3.25rem; }
+.m3d-joy { display: none; position: absolute; left: 1rem; bottom: 1rem; width: 8rem; height: 8rem; border-radius: 50%; background: rgba(27, 23, 64, .5); border: 3px solid #f2b33d; pointer-events: auto; touch-action: none; }
+.m3d-joy i { position: absolute; left: 50%; top: 50%; width: 3.4rem; height: 3.4rem; margin: -1.7rem 0 0 -1.7rem; border-radius: 50%; background: #f2b33d; border: 3px solid #1b1740; }
+@media (any-pointer: coarse) { .m3d-joy { display: block; } } .m3d.force-joy .m3d-joy { display: block; }
+.m3d-hint { position: absolute; left: 50%; top: 4.6rem; transform: translateX(-50%); width: min(30rem, 92%); padding: .8rem 1rem; border-radius: 1rem; border: 3px solid #1b1740; background: #fff6e3; color: #1b1740; box-shadow: 0 5px 0 #1b1740; pointer-events: auto; z-index: 6500; } .m3d-hint p { margin: 0 0 .6rem; font-weight: 700; }
+.m3d.backdrop { position: absolute; inset: 0; height: 100%; pointer-events: none; }
+.hero3d { position: absolute; inset: 0; z-index: 0; } .hero3d .m3d { height: 100%; }
+.maphint { margin: 0 0 .6rem; text-align: center; }
+/* enlarged: the whole frame covers the screen (the real Fullscreen API where there is one, a fixed frame where there is not); the page behind does not scroll */
+html.map-locked, html.map-locked body { overflow: hidden; }
+.mapwrap3d.is-full, .mapwrap3d:fullscreen { position: fixed; inset: 0; z-index: 9000; width: 100vw; height: 100vh; height: 100dvh; max-width: none; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+.mapwrap3d.is-full .m3d { height: 100%; width: 100%; touch-action: none; }
+.mapwrap3d.is-full .m3d-tools { left: calc(.8rem + env(safe-area-inset-left, 0px)); right: calc(.8rem + env(safe-area-inset-right, 0px)); bottom: calc(.8rem + env(safe-area-inset-bottom, 0px)); }
+.mapwrap3d.is-full .m3d-top { top: calc(.8rem + env(safe-area-inset-top, 0px)); right: calc(.8rem + env(safe-area-inset-right, 0px)); }
+.mapwrap3d.is-full .m3d-joy { left: calc(1rem + env(safe-area-inset-left, 0px)); bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 480px) { .m3d { height: clamp(24rem, 70vh, 38rem); } .m3d-place { font-size: .88rem; padding: .2rem .7rem; } }
+@media (prefers-reduced-motion: reduce) { .m3d-sun, .m3d-tag { transition: none; } }
